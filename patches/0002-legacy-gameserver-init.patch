@@ -1,0 +1,23 @@
+--- a/src/compat_init.cpp
++++ b/src/compat_init.cpp
+@@ -20,6 +20,20 @@
+ 
+ extern "C" {
+ 
++S_API int S_CALLTYPE SteamInternal_GameServer_Init_V2(
++    unsigned int ip, unsigned short gamePort, unsigned short queryPort, int mode,
++    const char* version, const char* interfaces, void* error);
++
++// Legacy six-argument SDK entry point used by the installed HOI4 binary.
++// The removed steamPort argument must not be forwarded as gamePort.
++S_API bool S_CALLTYPE SteamInternal_GameServer_Init(
++    unsigned int ip, unsigned short steamPort, unsigned short gamePort,
++    unsigned short queryPort, int mode, const char* version) {
++    (void)steamPort;
++    return SteamInternal_GameServer_Init_V2(ip, gamePort, queryPort, mode,
++                                            version, nullptr, nullptr) == 0;
++}
++
+ // Defined in steam_api.cpp. Real return type is ESteamAPIInitResult (an int-
+ // sized enum; k_ESteamAPIInitResult_OK == 0); declared int here to avoid
+ // pulling in steam_api.h. SteamErrMsg* -> void* (ABI-identical pointer).

@@ -1,0 +1,11 @@
+--- a/src/net.cpp
++++ b/src/net.cpp
+@@ -1067,7 +1067,7 @@
+ 	static std::atomic<uint32_t> counter{1};
+ 	// Unique per (owner, creation): the low bits of our SteamID plus a counter.
+ 	uint32_t acct = (uint32_t)(me & 0xfffff) | (counter.fetch_add(1) << 20);
+-	CSteamID lobbyID(acct, k_EUniversePublic, k_EAccountTypeChat);
++	CSteamID lobbyID(acct, k_EChatInstanceFlagLobby, k_EUniversePublic, k_EAccountTypeChat);
+ 	if (!m_impl) return lobbyID;
+ 	std::lock_guard<std::mutex> lk(m_impl->mtx);
+ 	Impl::Lobby& lb = m_impl->lobbies[lobbyID.ConvertToUint64()];

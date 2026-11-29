@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/partyessenist/steamemu",
+  "ref": "v0.1.0",
+  "commit": "cccbfa78ca13f868f74910ea1d2918598965fba2",
+  "sdk_commit_used_in_original_validation": "be6107f4b75bf996531415c53a6488a33a2a1be3",
+  "redistribution": "No upstream source, SDK or binaries are included."
+}
